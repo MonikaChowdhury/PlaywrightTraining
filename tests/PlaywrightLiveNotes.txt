@@ -1,0 +1,56 @@
+playwright
+====================
+-playwright is end to end automation testing framework for UI test, api test and mobile web app test
+
+File structure
+===============
+1. create spec file: filename.spec.test
+2. Inside spec file ----->maitain test() every test() is single test case in playwright
+
+How to design test case in playwright
+=========================================
+1. using playwright test runner (recommended setup)
+-----------------------------------------------
+import {test} from "playwright/test"
+
+2. using Asynchromous Function(IIFE)
+------------------------------------
+-for manual browser setup and execution (not recommended in real time)
+
+Fixtures
+========================
+- To design and test playwright test case, enviornment will be provided by Fixtures
+- Fixture will help to provide some enviornment to test case
+
+Types
+====================
+1. Inbuild Fixture
+------------------------
+playwright supports 4 fixtures:
+1. Browser: playwright default browsers(Chromium, webkit, firefox)
+2. Browser context: create Isolated browser session. For example: Incognito window (cookies will not share)
+3. Page: Creates one tab within browser
+4. Request (API)
+
+2. Custom Fixture
+----------------------
+here we can design our own fixtures
+
+How t run playwright test case
+========================================
+1. To run all test cases under tests folder (by default test executes in headless(without UI) mode)
+ npx playwright test
+
+2. To run all test cases under tests folder with UI
+npx playwright test --headed
+
+3. To run specific spec file
+npx playwright test tests/Tc002_GoogleTitleUrlValidation.spec.ts --headed
+
+4. To run specific spec file on only one browser
+npx playwright test tests/Tc002_GoogleTitleUrlValidation.spec.ts --headed --project=webkit
+
+5. To run test on one worker
+npx playwright test --headed --project=webkit --workers=1
+
+

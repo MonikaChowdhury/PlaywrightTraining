@@ -1,0 +1,17 @@
+{
+  "name": "playwrighttraining",
+  "version": "1.0.0",
+  "description": "Playwright Learning Project",
+  "main": "index.js",
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^7.0.2"
+  }
+}

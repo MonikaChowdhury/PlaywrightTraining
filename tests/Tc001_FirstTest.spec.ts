@@ -1,5 +1,4 @@
 //start playwright test runner
-
 import{test} from "@playwright/test"
 
 test("Test for launch Google application", async({page})=>{

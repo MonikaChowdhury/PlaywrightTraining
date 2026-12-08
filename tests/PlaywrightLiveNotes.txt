@@ -53,4 +53,53 @@ npx playwright test tests/Tc002_GoogleTitleUrlValidation.spec.ts --headed --proj
 5. To run test on one worker
 npx playwright test --headed --project=webkit --workers=1
 
+Browser commands
+============================
+1. goto("url"): promise<Response|null>
+open application
+REturns the main resource Response
+In case of multiple redirects, the navigation will resolve with the first non-direct Response
+
+2. page.titele():promise<string>
+-returns page's titele
+3. page.url(): string
+
+
+Assertions
+=====================
+-To validate current state of application we use Assertions
+-assertions validate actual result with expected result
+-In playwright, two types of assertions are supported
+-for assertions, pw uses chai assertion library
+-for assertions in PW, autowait is applicable for 5 sec
+
+1. Hard Assertions
+========================
+-if assertion fails, PW will stop the execution on that line and you will see assertion errors
+-by default, PW supports hard assertions
+-For hard assertion in PW, we use expect()
+
+
+expect(page)
+expect(locator)
+
+GenericAssertion:
+expect(variable)
+
+2. Soft Assertion
+=========================
+-if assertion fails, PW will continue execution for entire test and you will see assertion errors
+-in pw, we use expect.soft()
+expect.soft(page)
+expect.soft(locator)
+
+GenericAssertion:
+expect.soft(variable)
+
+Assertion mathod
+===========================
+1. toHaveTitle
+
+
+
 

@@ -16,6 +16,15 @@ import {test} from "playwright/test"
 2. using Asynchromous Function(IIFE)
 ------------------------------------
 -for manual browser setup and execution (not recommended in real time)
+-For manual browser setup open Browser----->Context--------->page
+-To launch chrome: chromium is object in pw
+chromium.launch({headless:false,channel:'chrome'})
+
+For version
+----------------
+chromium.launch({
+  version: '120'
+});
 
 Fixtures
 ========================
@@ -28,7 +37,11 @@ Types
 ------------------------
 playwright supports 4 fixtures:
 1. Browser: playwright default browsers(Chromium, webkit, firefox)
-2. Browser context: create Isolated browser session. For example: Incognito window (cookies will not share)
+
+2. Browser context: create Isolated browser session. 
+For example: Incognito window (cookies will not share)
+playwright uses Browser Contexts to provide isolated sessions.
+
 3. Page: Creates one tab within browser
 4. Request (API)
 
@@ -38,7 +51,8 @@ here we can design our own fixtures
 
 How t run playwright test case
 ========================================
-1. To run all test cases under tests folder (by default test executes in headless(without UI) mode)
+1. To run all test cases under tests folder
+ (by default test executes in headless(without UI) mode)
  npx playwright test
 
 2. To run all test cases under tests folder with UI
@@ -60,10 +74,24 @@ open application
 REturns the main resource Response
 In case of multiple redirects, the navigation will resolve with the first non-direct Response
 
+waituntil:
+------------------
+when to consider operation succeeded, dafults to load
+
+Events can be:
+'domcontentloaded'- consider operation to be finished when teh domcontentloaded event is fired
+'load' - consider operation to be finished when teh load event is fired
+'networkidle' - Discouraged consder operation to be finished when
+ there are no network connections 500 ms. 
+ Don't use this method for testing, rely on web assertions to assess readiness instead.
+ 'commit' - consider operation to be finished when network response is received and the document started loading.
+
+
+
 2. page.titele():promise<string>
 -returns page's titele
 3. page.url(): string
-
+-Returns current url of page
 
 Assertions
 =====================
@@ -98,8 +126,162 @@ expect.soft(variable)
 
 Assertion mathod
 ===========================
-1. toHaveTitle
+1. toHaveTitle():Promise<void>
+ensures the page has the given titele
+
+2. toHaveUrl():Promis<void>
+Ensures the page is navigated to the given url
+
+Partial Url matching
+---------------------
+Partial assertion is possible with regular expression
+
+-assert that url should have google: toHaveUrl(/partial text/)
+//before every special character use in pattern \ back slash
+await expect(page).toHaveUrl(/google/);
+
+//assert the url should have google.commands
+await expect(page).toHaveUrl(/goggle\.com\//)
+
+await expect(page).toHaveURL(/https\:\/\/www\.google\.com\//);
+console.log("Current Url is: "+currentUrl);
+
+Example2:
+https://automationplayground.com/crm/customers.html?email-name=test%40gmail.com&password-name=zcdasfdsf&submit-name=
+expect(page).toHaveURL(/\/crm\/customers\.html/)
+
+Autowaiting
+=======================
+
+
+
+Debugging commands
+=========================
+page.waitforTimeout(2000)
+waits for the given timeout in milliseconds
+Note that page.waitForTimeout() should only be used for debugging.
+
+--------------
+page.reload:Promise<Response|null>
+================
+This method reloads the current page, 
+in the same way as if the user had triggered a browser refresh. 
 
 
 
 
+============================================
+What is WebElement?
+=========================
+Any UI element from the page is called WebElement 
+for example: text box, text, checkbox, radio button, button,link...etc
+
+How to automate any webelement?
+==============================
+1. Identify web element from the application
+2. perform the action as per type of element
+
+
+1. Identify web element from the application
+=-----------------------------------------------
+Playwright identify webelement based on Locators
+
+what is Locator?
+-----------------
+Locator is an address of element from the page
+
+How many locators Plyawright support
+==================================
+1. CssSelector
+2. Xpath
+3. InBuilt locators(7)
+    These are the recommended built-in locators.
+
+page.getByRole() to locate by explicit and implicit accessibility attributes.
+page.getByText() to locate by text content.
+page.getByLabel() to locate a form control by associated label's text.
+page.getByPlaceholder() to locate an input by placeholder.
+page.getByAltText() to locate an element, usually image, by its text alternative.
+page.getByTitle() to locate an element by its title attribute.
+page.getByTestId() to locate an element based on its data-testid attribute (other attributes can be configured).
+
+2. perform the action as per type of element
+==============================================
+-textbox,searchbox,inputbox---------->type text--->fill("data/text")
+-button,link,radio button,checkbox--->click------->click()
+-checkbox/radiobutton---------------->click------->check() and uncheck()
+-To clear the text------------------->clear()
+-To get the text from any input box(entered text)--->inputValue()
+
+
+WebElement Validation Commands
+================================
+1.locator.isVisible():Promise<boolean>
+Returns whether the element is visible.
+
+2.locator.isEnabled():Promise<boolean>
+Returns whether the element is enabled.
+
+3.locator.isEditable():Promise<boolean>
+Returns whether the element is editable. 
+If the target element is not an <input>, <textarea>, <select>, [contenteditable] and does not have a role allowing [aria-readonly], this method throws an error.
+
+4.locator.isHidden():Promise<boolean>
+Returns whether the element is hidden, the opposite of visible.
+
+5.locator.isDisabled():Promise<boolean>
+Returns whether the element is disabled, the opposite of enabled.
+
+
+Actionable Methods
+==========================
+1.locator.fill():Promise<void>
+-Set a value to the input field.
+-Note that you can pass an empty string to clear the input field.
+
+2.locator.clear():Promise<void>
+Clear the input field.
+
+Locators
+================
+
+Note:
+In Playwright if you are using css or xpath then use locator()
+
+page.locator(css/xpath):Locator
+==============================
+-The method returns an element locator that can be used to perform actions on this page / frame.
+-Locators are the central piece of Playwright's auto-waiting and retry-ability. In a nutshell, locators represent a way to find element(s) on the page at any moment. 
+A locator can be created with the page.locator(selector[, options]) method.
+
+1.CssSelector
+=====================
+
+what is css?
+==================
+    -Css stand for Cascaded style sheet , it is programming language used to provide
+    styles to webelement
+
+Waht is CssSelector?
+=====================
+- CssSelector is locator used to identify webelement based on it css property(id,classname,attributes)
+- CssSelector is faster than xpath
+- CssSelector always travel in one direction(Parent node ---to child node)
+- CssSelector does not support any method
+- CssSelector support special symbols(substring match operator * ^ $)
+- CssSelector can not support text based identification
+
+
+
+1.tagname with id
+====================
+Syntax:
+==========
+tagname#id
+OR
+#id
+
+Example
+=========
+<input id="input-email">
+input#input-email        1 of 1

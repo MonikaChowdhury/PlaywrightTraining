@@ -57,12 +57,8 @@ test.only("Test for CRM application login and logout process", async({page})=>{
     //URL
     await expect(page).toHaveURL(/customers\.html/)
 
+    //signout: tagname with class name
+    page.locator("a.nav-link").click();
     
     await page.waitForTimeout(2000);
-
-
-
-
-
-
 })

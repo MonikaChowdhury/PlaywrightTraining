@@ -31,6 +31,9 @@ test("Navigation Method Test",async({page})=>{
    await expect(page).toHaveTitle("Amazon.com. Spend less. Smile more.");
    console.log("Title for amazon.com is: "+ await page.title());
 
+   //reload
+   await page.reload();
+
    await page.waitForTimeout(2000);
     
 })
